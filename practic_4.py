@@ -114,7 +114,11 @@ def array_functions(array):
 
 
 def division_maximum(array):
-    ...
+    array = np.round(array / np.max(array),3)
+    print('\n----РЕЗУЛЬТАТ-----')
+    for row in array:
+        print(*row)
+    return array
 
 
 def sorted_array(array):
