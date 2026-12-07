@@ -130,7 +130,11 @@ def sorted_array(array):
 
 
 def string_replacement(array):
-    ...
+    array[[0,-1]]=array[[-1,0]]
+    print('\n----РЕЗУЛЬТАТ-----')
+    for row in array:
+        print(*row)
+    return array
 
 
 def find_maximum_sum():
