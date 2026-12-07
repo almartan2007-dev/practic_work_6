@@ -101,7 +101,7 @@ def array_functions(array):
             array = string_replacement(array)
 
         elif choice == 'd':
-            find_maximum_sum()
+            find_maximum_sum(array)
 
         elif choice == 'e':
             find_maximum_element()
@@ -137,9 +137,12 @@ def string_replacement(array):
     return array
 
 
-def find_maximum_sum():
-    ...
-
+def find_maximum_sum(array):
+    col_sums = array.sum(axis=0)
+    max_col_index = np.argmax(col_sums)
+    print('\n----РЕЗУЛЬТАТ-----')
+    print(f"Индекс столбца: {max_col_index}")
+    print(f"Максимальная сумма: {col_sums[max_col_index]}")
 
 def find_maximum_element():
     ...
