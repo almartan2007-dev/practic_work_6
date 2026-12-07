@@ -104,7 +104,7 @@ def array_functions(array):
             find_maximum_sum(array)
 
         elif choice == 'e':
-            find_maximum_element()
+            find_maximum_element(array)
 
         elif choice == 'q':
             return array
@@ -141,11 +141,15 @@ def find_maximum_sum(array):
     col_sums = array.sum(axis=0)
     max_col_index = np.argmax(col_sums)
     print('\n----РЕЗУЛЬТАТ-----')
-    print(f"Индекс столбца: {max_col_index}")
+    print(f"Индекс столбца (нумерация с 0): {max_col_index}")
     print(f"Максимальная сумма: {col_sums[max_col_index]}")
 
-def find_maximum_element():
-    ...
+def find_maximum_element(array):
+    row_idx, col_idx = np.unravel_index(np.argmax(array), array.shape)
+    print("\n-----РЕЗУЛЬТАТ-----")
+    print("Максимальное значение:", array[row_idx, col_idx])
+    print("Индекс строки (нумерация с 0):", row_idx)
+    print("Индекс столбца (нумерация с 0):", col_idx)
 
 
 def main():
