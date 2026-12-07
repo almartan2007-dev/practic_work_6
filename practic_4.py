@@ -122,7 +122,11 @@ def division_maximum(array):
 
 
 def sorted_array(array):
-    ...
+    array = np.sort(array, axis=None).reshape(array.shape)
+    print('\n----РЕЗУЛЬТАТ-----')
+    for row in array:
+        print(*row)
+    return array
 
 
 def string_replacement(array):
