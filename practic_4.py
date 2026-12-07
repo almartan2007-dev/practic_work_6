@@ -101,10 +101,10 @@ def array_functions(array):
             array = string_replacement(array)
 
         elif choice == 'd':
-            find_maximum_sum()
+            find_maximum_sum(array)
 
         elif choice == 'e':
-            find_maximum_element()
+            find_maximum_element(array)
 
         elif choice == 'q':
             return array
@@ -114,23 +114,42 @@ def array_functions(array):
 
 
 def division_maximum(array):
-    ...
+    array = np.round(array / np.max(array),3)
+    print('\n----РЕЗУЛЬТАТ-----')
+    for row in array:
+        print(*row)
+    return array
 
 
 def sorted_array(array):
-    ...
+    array = np.sort(array, axis=None).reshape(array.shape)
+    print('\n----РЕЗУЛЬТАТ-----')
+    for row in array:
+        print(*row)
+    return array
 
 
 def string_replacement(array):
-    ...
+    array[[0,-1]]=array[[-1,0]]
+    print('\n----РЕЗУЛЬТАТ-----')
+    for row in array:
+        print(*row)
+    return array
 
 
-def find_maximum_sum():
-    ...
+def find_maximum_sum(array):
+    col_sums = array.sum(axis=0)
+    max_col_index = np.argmax(col_sums)
+    print('\n----РЕЗУЛЬТАТ-----')
+    print(f"Индекс столбца (нумерация с 0): {max_col_index}")
+    print(f"Максимальная сумма: {col_sums[max_col_index]}")
 
-
-def find_maximum_element():
-    ...
+def find_maximum_element(array):
+    row_idx, col_idx = np.unravel_index(np.argmax(array), array.shape)
+    print("\n-----РЕЗУЛЬТАТ-----")
+    print("Максимальное значение:", array[row_idx, col_idx])
+    print("Индекс строки (нумерация с 0):", row_idx)
+    print("Индекс столбца (нумерация с 0):", col_idx)
 
 
 def main():
